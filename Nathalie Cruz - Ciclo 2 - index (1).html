@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nathalie Cruz · Hellora Consultoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto: #1a1a1a;
+    --preto-puro: #000000;
+    --cinza-claro: #f0f0f0;
+    --branco: #FFFFFF;
+    --tinta: #1a1a1a;
+    --tinta-suave: #666666;
+    --linha: #e5e5e5;
+    --sombra: 0 10px 28px rgba(26,26,26,0.12);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{margin:0; padding:0;}
+  body{font-family:'Jost', sans-serif; background: var(--branco); color: var(--tinta); min-height:100vh; padding-bottom: 90px;}
+  .hero{position:relative; padding: 30px 20px 46px; background: linear-gradient(135deg, #e8e8e8 0%, #fafafa 100%); overflow:hidden; color: var(--tinta);}
+  .hero::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; background: radial-gradient(circle, rgba(26,26,26,0.15) 0%, rgba(26,26,26,0) 70%); border-radius:50%;}
+  .hero::before{content:""; position:absolute; left:-40px; bottom:-80px; width:180px; height:180px; background: radial-gradient(circle, rgba(26,26,26,0.1) 0%, rgba(26,26,26,0) 70%); border-radius:50%;}
+  .hero-top{display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2;}
+  .eyebrow{font-size:11px; letter-spacing:.16em; text-transform:uppercase; opacity:.85; font-weight:500; color: var(--preto);}
+  .nome{font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:32px; margin: 4px 0 2px; line-height:1.05;}
+  .sub{font-size:13px; opacity:.9;}
+  .pill{background: rgba(26,26,26,0.1); border:1px solid rgba(26,26,26,0.2); color: var(--preto); border-radius:100px; padding:6px 12px; font-size:12px; backdrop-filter: blur(4px); white-space:nowrap;}
+  .tabs{display:flex; gap:6px; padding: 0 14px; margin-top:-26px; position:relative; z-index:3;}
+  .tab-btn{flex:1; text-align:center; padding:12px 4px; border-radius:16px; background:#fff; border:1px solid var(--linha); font-family:'Jost'; font-size:12.5px; font-weight:500; color: var(--tinta-suave); box-shadow: var(--sombra); cursor:pointer; transition: all .15s ease;}
+  .tab-btn.active{background: linear-gradient(135deg, #1a1a1a, #333333); color: var(--branco); border-color: transparent;}
+  .content{ padding: 22px 16px 10px; max-width:560px; margin:0 auto;}
+  .view{display:none; animation: fade .25s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .section-title{font-family:'Fraunces'; font-style:italic; font-weight:500; font-size:20px; margin: 18px 2px 10px; color: var(--preto);}
+  .section-title:first-child{margin-top:0;}
+
+  .treino-switch{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:8px;}
+  .treino-chip{flex:0 0 auto; padding:9px 16px; border-radius:100px; font-size:13px; font-weight:500; background: var(--cinza-claro); color: var(--preto); border:1px solid var(--linha); cursor:pointer; white-space:nowrap;}
+  .treino-chip.active{ background: var(--preto-puro); color:#fff; border-color:var(--preto-puro);}
+  .treino-sub{font-size:12.5px; color:var(--tinta-suave); margin: 2px 2px 12px;}
+
+  .card{background:#fff; border:1px solid var(--linha); border-radius:18px; padding:14px 14px 12px; margin-bottom:12px; box-shadow: 0 4px 16px rgba(26,26,26,0.05);}
+  .card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .ex-nome{font-size:15px; font-weight:500;}
+  .ex-foco{font-size:11.5px; color:var(--preto); background:var(--cinza-claro); border-radius:8px; padding:2px 8px; display:inline-block; margin-top:4px;}
+  .ex-tag{font-size:10.5px; font-weight:600; letter-spacing:.06em; background:var(--preto); color:#fff; border-radius:6px; padding:2px 7px; display:inline-block; margin-top:4px; margin-left:4px;}
+  .check{width:26px; height:26px; border-radius:8px; border:2px solid var(--linha); display:flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto; transition: all .15s;}
+  .check.done{ background: var(--preto); border-color: var(--preto); }
+  .check.done::after{content:"✓"; color:#fff; font-size:15px; font-weight:600;}
+  .badges{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  .badge{font-size:11px; padding:4px 9px; border-radius:8px; background:#f5f5f5; color:var(--tinta-suave); font-weight:500;}
+  .load-row{display:flex; align-items:center; gap:8px; margin-top:10px;}
+  .load-row label{font-size:11.5px; color:var(--tinta-suave);}
+  .load-row input{flex:1; border:1px solid var(--linha); border-radius:10px; padding:8px 10px; font-family:'Jost'; font-size:13px; color:var(--tinta);}
+  .load-row input:focus{outline:none; border-color:var(--preto);}
+  .ex-obs{font-size:11.5px; color:var(--tinta-suave); margin-top:8px; line-height:1.45;}
+  .ex-ref{font-size:11px; color:var(--tinta-suave); margin-top:6px;}
+
+  .save-bar{position:sticky; bottom:0; padding: 12px 0 4px; background: linear-gradient(to top, #fff 60%, rgba(255,255,255,0));}
+  .save-btn{width:100%; border:none; padding:15px; border-radius:16px; font-family:'Jost'; font-size:15px; font-weight:500; background: linear-gradient(135deg, #1a1a1a, #333333); color:#fff; cursor:pointer; box-shadow: var(--sombra);}
+  .save-btn:active{transform: scale(.98);}
+  .toast{position:fixed; left:50%; bottom:100px; transform:translateX(-50%) translateY(20px); background:var(--tinta); color:#fff; padding:10px 18px; border-radius:100px; font-size:13px; opacity:0; transition: all .25s; pointer-events:none; z-index:50;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  .guia-item{margin-bottom:14px; padding:12px; background:#f9f9f9; border-radius:12px;}
+  .guia-desc{font-size:13px; color:var(--tinta-suave); line-height:1.6; margin-top:6px;}
+  .guia-parte{margin:8px 0 6px 0; font-weight:500; color:var(--preto); font-size:12px;}
+
+  .rpe-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .rpe-table td{padding:8px 6px; border-bottom:1px solid var(--linha); vertical-align:top;}
+  .rpe-num{width:30px; height:30px; border-radius:8px; background:var(--preto); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px;}
+  .rpe-note{font-size:11.5px; color:var(--tinta-suave); margin-top:10px; line-height:1.5;}
+
+  .week-switch{display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px;}
+  .week-chip{flex:0 0 auto; padding:7px 13px; border-radius:100px; font-size:12.5px; background:var(--cinza-claro); color:var(--preto); cursor:pointer;}
+  .week-chip.active{background:var(--preto); color:#fff;}
+  .eval-cat{margin-bottom:14px;}
+  .eval-cat-name{font-size:13.5px; font-weight:500; margin-bottom:6px;}
+  .eval-cat-hint{font-size:11px; color:var(--tinta-suave); margin:-3px 0 6px;}
+  .eval-scale{display:flex; gap:6px;}
+  .eval-dot{flex:1; text-align:center; padding:9px 0; border-radius:10px; border:1px solid var(--linha); font-size:13px; font-weight:500; color:var(--tinta-suave); cursor:pointer;}
+  .eval-dot.active{background:var(--preto); color:#fff; border-color:var(--preto);}
+  textarea.obs{width:100%; border:1px solid var(--linha); border-radius:12px; padding:10px; font-family:'Jost'; font-size:13px; min-height:70px; resize:vertical;}
+  textarea.obs:focus{outline:none; border-color:var(--preto);}
+
+  .perfil-row{display:flex; justify-content:space-between; align-items:center; padding:12px 2px; border-bottom:1px solid var(--linha); font-size:13.5px;}
+  .perfil-row:last-child{border-bottom:none;}
+  .perfil-label{color:var(--tinta-suave);}
+  .perfil-value{font-weight:500; text-align:right;}
+  .peso-edit{display:flex; align-items:center; gap:8px;}
+  .peso-edit input{width:70px; border:1px solid var(--linha); border-radius:10px; padding:6px 8px; font-family:'Jost'; font-size:13.5px; text-align:right;}
+
+  .aviso{background:#f9f9f9; border:1px solid var(--linha); border-left:4px solid var(--preto); border-radius:14px; padding:12px 14px; margin-bottom:12px;}
+  .aviso-topo{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .aviso-titulo{font-family:'Fraunces'; font-style:italic; font-weight:500; font-size:17px;}
+  .aviso-tag{font-size:11.5px; font-weight:500; background:var(--preto); color:#fff; border-radius:100px; padding:3px 10px; white-space:nowrap;}
+  .aviso-texto{font-size:12.5px; line-height:1.45; margin-top:6px;}
+  .aviso.leve{border-left-color:#777; background:#fff;}
+
+  /* ── Nathalie · Ciclo 2: aviso do ciclo menstrual ── */
+  .ciclo-aviso{background:#f9f9f9; border:1px solid var(--linha); border-left:4px solid var(--preto); border-radius:14px; padding:12px 14px; margin-bottom:12px;}
+  .ciclo-topo{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .ciclo-fase{font-family:'Fraunces'; font-style:italic; font-weight:500; font-size:17px;}
+  .ciclo-dia{font-size:11.5px; font-weight:500; background:var(--preto); color:#fff; border-radius:100px; padding:3px 10px; white-space:nowrap;}
+  .ciclo-dica{font-size:12.5px; line-height:1.45; margin-top:6px;}
+  .ciclo-nota{font-size:10.5px; color:var(--tinta-suave); margin-top:6px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="eyebrow">Hellora Consultoria</div>
+      <div class="nome">Nathalie Cruz</div>
+      <div class="sub">Ciclo 2 · mínimo 4x por semana</div>
+    </div>
+    <div class="pill" id="semanaPill">Semana 1</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab-btn active" data-view="treino">Treino</div>
+  <div class="tab-btn" data-view="guia">Guia</div>
+  <div class="tab-btn" data-view="avaliacao">Avaliação</div>
+  <div class="tab-btn" data-view="perfil">Perfil</div>
+</div>
+
+<div class="content">
+
+  <!-- TREINO -->
+  <div class="view active" id="view-treino">
+    <div class="ciclo-aviso" id="cicloAviso"></div>
+    <div class="week-switch" id="weekSwitchTreino"></div>
+    <div class="aviso" id="avisoProgressao"></div>
+    <div class="treino-switch" id="treinoSwitch"></div>
+    <div class="treino-sub" id="treinoSub"></div>
+    <div id="avisoTreino"></div>
+    <div id="exList"></div>
+    <div class="save-bar">
+      <button class="save-btn" id="btnSalvarTreino">Salvar treino</button>
+    </div>
+  </div>
+
+  <!-- GUIA -->
+  <div class="view" id="view-guia">
+    <div class="section-title">Escala de Intensidade — RPE</div>
+    <table class="rpe-table">
+      <tr><td><div class="rpe-num">10</div></td><td>Falha total — não conseguiria fazer mais nenhuma repetição.</td></tr>
+      <tr><td><div class="rpe-num">9</div></td><td>Sobraria no máximo 1 repetição — esforço muito alto.</td></tr>
+      <tr><td><div class="rpe-num">8</div></td><td>Sobrariam cerca de 2 repetições — esforço alto, controlado.</td></tr>
+      <tr><td><div class="rpe-num">7</div></td><td>Sobrariam cerca de 3 repetições — esforço moderado-alto.</td></tr>
+      <tr><td><div class="rpe-num">6</div></td><td>Sobrariam 4 ou mais repetições — esforço leve, usado em core e ativação.</td></tr>
+    </table>
+    <div class="rpe-note">
+      <b>Como subir a carga (dupla progressão):</b> cada exercício tem uma faixa de repetições (ex.: 10-12). Primeiro você sobe as repetições até o topo da faixa em todas as séries, com RPE até 7. Só então sobe a menor carga possível e volta para o início da faixa.<br><br>
+      <b>Lombar:</b> RDL, RDL + remada e elevação pélvica sobem no máximo 1-2 kg por vez, e só se você não sentiu a lombar na semana. Dor pontual (diferente de cansaço muscular) = volte para a carga anterior.<br><br>
+      <b>Pulso direito:</b> nada com o pulso dobrado para trás segurando peso. Se o agachamento taça passar de 6-8 kg e o pulso incomodar, segure o halter pela cabeça com o pulso reto.<br><br>
+      <b>Ombro:</b> o manguito fica em 2 kg até 3 semanas sem nenhum incômodo. No desenvolvimento e na elevação lateral, suba as repetições antes da carga.<br><br>
+      <b>Perna esquerda:</b> nos exercícios de uma perna, comece pela esquerda e faça as mesmas repetições na direita.<br><br>
+      <b>Dias de cólica:</b> use o "Treino Leve" em vez de pular o treino.
+    </div>
+
+    <div class="section-title">Guia de Execução</div>
+    <div id="guiaList"></div>
+  </div>
+
+  <!-- AVALIAÇÃO -->
+  <div class="view" id="view-avaliacao">
+    <div class="section-title">Avaliação semanal</div>
+    <div class="week-switch" id="weekSwitch"></div>
+    <div id="evalCats"></div>
+    <div class="eval-cat">
+      <div class="eval-cat-name">Observações da semana</div>
+      <textarea class="obs" id="evalObs" placeholder="Como foi a semana? Teve cólica? Sentiu a lombar, o pulso ou o ombro? Semana corrida?"></textarea>
+    </div>
+    <div class="save-bar">
+      <button class="save-btn" id="btnSalvarAvaliacao">Salvar avaliação</button>
+    </div>
+  </div>
+
+  <!-- PERFIL -->
+  <div class="view" id="view-perfil">
+    <div class="section-title">Perfil</div>
+    <div class="card">
+      <div class="perfil-row"><span class="perfil-label">Nome completo</span><span class="perfil-value">Nathalie Cruz</span></div>
+      <div class="perfil-row"><span class="perfil-label">Idade</span><span class="perfil-value">32 anos</span></div>
+      <div class="perfil-row"><span class="perfil-label">Altura</span><span class="perfil-value">160 cm</span></div>
+      <div class="perfil-row">
+        <span class="perfil-label">Peso atual</span>
+        <span class="peso-edit"><input type="number" id="pesoInput" step="0.1"> kg</span>
+      </div>
+      <div class="perfil-row"><span class="perfil-label">Abdômen</span><span class="perfil-value">80 cm</span></div>
+      <div class="perfil-row"><span class="perfil-label">Glúteo</span><span class="perfil-value">103 cm</span></div>
+      <div class="perfil-row"><span class="perfil-label">Coxa E / D</span><span class="perfil-value">56 / 55 cm</span></div>
+      <div class="perfil-row"><span class="perfil-label">Bíceps E / D</span><span class="perfil-value">32 / 31 cm</span></div>
+    </div>
+    <div class="section-title">Objetivo</div>
+    <div class="card">
+      <div style="font-size:13.5px; line-height:1.5;"><b>Perda de gordura</b>, mantendo o glúteo que você ganhou no Ciclo 1 e subindo as cargas que ficaram paradas (costas, ombros, braços e agachamentos).<br><br>Estrutura: <b>mínimo de 4 treinos por semana (A, B, C e D)</b>. Nas semanas boas, o Treino E é o 5º. Numa semana corrida, siga a ordem A → B → C → D: o que ficar de fora é sempre o último.</div>
+    </div>
+    <div class="section-title">Protocolo Personalizado</div>
+    <div class="card">
+      <div style="font-size:13.5px; line-height:1.5;">
+        <b>Início de todos os treinos:</b> 5 min de mobilidade + Fortalecimento de Core (Respiração Diafragmática, Dead Bug e Glute Squeeze, 2 séries de cada).<br><br>
+        <b>Cardio:</b> A e C — 20 min leve · B e D — 15 min intervalado (1 min forte / 1 min leve) · E — 30 min leve. Sem corrida e sem salto, por causa da lombar.<br><br>
+        <b>Fora do treino:</b> meta de passos nos dias sem treino.<br><br>
+        <b>Progressão:</b> dupla progressão (veja a aba Guia). Semanas 6 e 13 são mais leves.<br><br>
+        <b>Cuidados:</b> pulso direito sem dobrar para trás com peso · lombar com carga subindo devagar · ombro com manguito leve · unilaterais começando pela perna esquerda.<br><br>
+        <b>Cólica:</b> use o Treino Leve em vez de pular o treino, e conte na avaliação da semana.
+      </div>
+    </div>
+    <div class="save-bar">
+      <button class="save-btn" id="btnSalvarPerfil">Salvar peso</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Salvo!</div>
+
+<script>
+/* ── Aviso do ciclo menstrual (cálculo fixo) ──
+   Base: calendário do app da aluna — menstruação de 23/10/2026, ciclo de 33 dias,
+   menstruação de ~3 dias, ovulação por volta do dia 19 (próxima prevista: 25/11).
+   Para corrigir, troque CICLO_INICIO (ano, mês-1, dia) e/ou CICLO_DURACAO e os "ate" das fases. */
+const CICLO_INICIO = new Date(2026, 9, 23);
+const CICLO_DURACAO = 33;
+const CICLO_FASES = [
+  {ate:3,  nome:"Fase menstrual", dica:"A energia pode estar mais baixa e a cólica costuma aparecer. Se a cólica estiver forte, faça o Treino Leve em vez de faltar. Se estiver bem, treine normalmente — pode baixar 1 ponto de RPE ou tirar 1 série. A respiração diafragmática ajuda com a cólica."},
+  {ate:17, nome:"Fase folicular", dica:"Fase de mais energia e disposição: ótimo momento para buscar o topo da faixa de repetições e subir a carga."},
+  {ate:20, nome:"Fase ovulatória", dica:"Força em alta. Mantenha a intensidade e capriche no aquecimento e na técnica."},
+  {ate:33, nome:"Fase lútea", dica:"Cansaço, inchaço e vontade de doce podem aumentar, principalmente no fim da fase (TPM). O mais importante agora é não faltar — se precisar, treine com intensidade um pouco menor."}
+];
+
+function renderCicloAviso(){
+  const el = document.getElementById('cicloAviso');
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const diff = Math.floor((hoje - CICLO_INICIO) / 86400000);
+  if (diff < 0){ el.style.display = 'none'; return; }
+  const dia = (diff % CICLO_DURACAO) + 1;
+  const fase = CICLO_FASES.find(f => dia <= f.ate) || CICLO_FASES[CICLO_FASES.length - 1];
+  el.innerHTML = `
+    <div class="ciclo-topo">
+      <div class="ciclo-fase">${fase.nome}</div>
+      <div class="ciclo-dia">Dia ${dia} do ciclo</div>
+    </div>
+    <div class="ciclo-dica">${fase.dica}</div>
+    <div class="ciclo-nota">Previsão aproximada, com base no seu ciclo de cerca de ${CICLO_DURACAO} dias.</div>
+  `;
+}
+
+const MOBILIDADE = {slug:"mobilidade", nome:"Mobilidade dinâmica — 5 min", foco:"Aquecimento", series:1, reps:"5 min", descanso:"—", obs:"Quadril, coluna e ombros. Nada em 4 apoios (pulso direito)."};
+
+const CORE_HELLORA = {slug:"core", nome:"Fortalecimento de Core", isCore:true, subItems:[
+  {slug:"respiracao-diafragmatica", nome:"Respiração Diafragmática", series:2, reps:"8-10"},
+  {slug:"dead-bug", nome:"Dead Bug", series:2, reps:"8 cada lado"},
+  {slug:"glute-squeeze", nome:"Glute Squeeze (deitada)", series:2, reps:"10-15"}
+]};
+
+const LISS_20 = {slug:"cardio", nome:"Cardio leve — 20 min", foco:"Cardio", series:1, reps:"20 min", descanso:"—", obs:"Esteira ou bike, ritmo em que dá para conversar."};
+const INTERVALADO = {slug:"cardio", nome:"Cardio intervalado — 15 min", foco:"Cardio", series:1, reps:"15 min", descanso:"—", obs:"Bike ou esteira inclinada: 1 min forte / 1 min leve, 7 vezes. Sem corrida e sem salto."};
+const LISS_30 = {slug:"cardio", nome:"Cardio leve — 30 min", foco:"Cardio", series:1, reps:"30 min", descanso:"—", obs:"Ritmo em que dá para conversar."};
+
+const TREINOS = {
+  "A": {
+    label: "Treino A",
+    sub: "Glúteo + Inferiores",
+    exercicios: [
+      MOBILIDADE, CORE_HELLORA,
+      {slug:"elevacao-pelvica-bilateral", nome:"Elevação Pélvica no Chão c/ Halter", foco:"Glúteo — principal", series:4, reps:"10-12", descanso:"90 seg", load:true, ref:"10", obs:"Pausa de 2-3 seg no topo. Sobe no máximo 1-2 kg por vez."},
+      {slug:"rdl", nome:"RDL c/ Halteres", foco:"Posterior de coxa / glúteo", series:4, reps:"10-12", descanso:"90 seg", load:true, ref:"10", tag:"+1 série", obs:"Joelhos levemente dobrados e fixos. Só sobe a carga se não sentiu a lombar na semana."},
+      {slug:"afundo-reverso", nome:"Afundo Reverso c/ Halter", foco:"Glúteo / quadríceps", series:3, reps:"10-12 cada lado", descanso:"60-90 seg", load:true, ref:"3", obs:"Comece pela perna esquerda."},
+      {slug:"elevacao-pelvica-unilateral", nome:"Elevação Pélvica Unilateral c/ Halter Leve", foco:"Glúteo / equilíbrio", series:3, reps:"10 cada lado", descanso:"60 seg", load:true, ref:"2", tag:"Com peso", obs:"Comece pela esquerda. Se a lombar incomodar, volte para a versão sem peso."},
+      {slug:"flexao-joelho-caneleira", nome:"Flexão de Joelho em Pé c/ Caneleira", foco:"Posterior de coxa", series:3, reps:"12-15 cada lado", descanso:"45-60 seg", load:true, ref:"2", tag:"Novo", obs:"Em pé, apoiada na máquina. Substitui o coice 4 apoios."},
+      LISS_20
+    ]
+  },
+  "B": {
+    label: "Treino B",
+    sub: "Costas + Postura",
+    exercicios: [
+      MOBILIDADE, CORE_HELLORA,
+      {slug:"puxada-aberta", nome:"Puxada Aberta", foco:"Costas — largura", series:4, reps:"10-12", descanso:"90 seg", load:true, ref:"7.5", tag:"+1 série", obs:"Pegada confortável para o pulso."},
+      {slug:"remada-baixa-polia", nome:"Remada Baixa na Polia c/ Triângulo", foco:"Costas — espessura", series:3, reps:"12-15", descanso:"60-90 seg", load:true, tag:"Novo", obs:"Substitui a remada no TRX. Pegada neutra, pulso reto. Comece com uma carga em RPE 7."},
+      {slug:"face-pull", nome:"Face Pull na Polia", foco:"Ombro posterior / postura", series:3, reps:"12-15", descanso:"60 seg", load:true, ref:"2.5", obs:"Mesmo aparelho. Junte as escápulas no final."},
+      {slug:"remada-serrote", nome:"Remada Serrote no Banco", foco:"Costas", series:3, reps:"10-12 cada lado", descanso:"60-90 seg", load:true, ref:"4", obs:"Comece pela esquerda."},
+      {slug:"dead-bug-halter", nome:"Dead Bug c/ Halter Leve", foco:"Core", series:3, reps:"10 cada lado", descanso:"45 seg", load:true, obs:"Lombar encostada no chão o tempo todo."},
+      INTERVALADO
+    ]
+  },
+  "C": {
+    label: "Treino C",
+    sub: "Quadríceps + Estabilidade",
+    exercicios: [
+      MOBILIDADE, CORE_HELLORA,
+      {slug:"agachamento-taca", nome:"Agachamento Taça c/ Halter", foco:"Quadríceps / glúteo", series:4, reps:"10-12", descanso:"90 seg", load:true, ref:"5", obs:"Acima de 6-8 kg, se o pulso incomodar, segure o halter pela cabeça com o pulso reto."},
+      {slug:"bulgaro", nome:"Búlgaro c/ Apoio e Halter", foco:"Quadríceps / glúteo", series:3, reps:"10-12 cada lado", descanso:"90 seg", load:true, ref:"2", obs:"Comece pela esquerda. A carga desse lado pode ficar um passo atrás."},
+      {slug:"afundo", nome:"Afundo c/ Halter", foco:"Quadríceps / glúteo", series:3, reps:"10-12 cada lado", descanso:"60-90 seg", load:true, ref:"2", obs:"Comece pela esquerda."},
+      {slug:"agachamento-sumo", nome:"Agachamento Sumô c/ Halter", foco:"Glúteo / parte interna da coxa", series:3, reps:"10-12", descanso:"90 seg", load:true, ref:"8", obs:"Halter entre as pernas."},
+      {slug:"panturrilha", nome:"Panturrilha em Pé na Escada c/ Halter", foco:"Panturrilha", series:3, reps:"15-20", descanso:"45 seg", load:true, ref:"3", obs:"Halter em uma mão, a outra no apoio."},
+      LISS_20
+    ]
+  },
+  "D": {
+    label: "Treino D",
+    sub: "Ombro + Braços",
+    exercicios: [
+      MOBILIDADE, CORE_HELLORA,
+      {slug:"desenvolvimento", nome:"Desenvolvimento c/ Halter", foco:"Ombro", series:4, reps:"10-12", descanso:"90 seg", load:true, ref:"3", obs:"Suba as repetições antes da carga. Se o cisto incomodar, use pegada neutra."},
+      {slug:"rosca-martelo", nome:"Rosca Martelo", foco:"Bíceps", series:4, reps:"10-12", descanso:"60 seg", load:true, ref:"3", obs:"Pegada neutra, poupa o pulso."},
+      {slug:"elevacao-lateral", nome:"Elevação Lateral", foco:"Ombro — lateral", series:3, reps:"10-15", descanso:"60 seg", load:true, ref:"3", obs:"Suba as repetições antes da carga."},
+      {slug:"triceps-corda", nome:"Tríceps Corda na Polia", foco:"Tríceps", series:3, reps:"10-12", descanso:"60 seg", load:true, ref:"2.5", obs:"Pulso neutro."},
+      {slug:"manguito-rotador", nome:"Manguito Rotador c/ Halter (cotovelo elevado)", foco:"Proteção do ombro", series:3, reps:"8-10 cada lado", descanso:"60 seg", load:true, ref:"2", obs:"Fica em 2 kg. Só sobe para 3 kg depois de 3 semanas sem nenhum incômodo."},
+      INTERVALADO
+    ]
+  },
+  "E": {
+    label: "Treino E (extra)",
+    sub: "Full Body + Funcional · 5º treino das semanas boas",
+    exercicios: [
+      MOBILIDADE, CORE_HELLORA,
+      {slug:"rdl-remada-curvada", nome:"RDL + Remada Curvada c/ Halteres", foco:"Posterior de coxa / costas", series:3, reps:"10", descanso:"90 seg", load:true, ref:"4", obs:"Mesmos cuidados de lombar do RDL."},
+      {slug:"farmer-walk", nome:"Farmer Walk Unilateral c/ Halter", foco:"Core / pegada", series:3, reps:"20-30 seg cada lado", descanso:"60 seg", load:true, ref:"8", obs:"Tronco reto, sem inclinar para o lado do peso."},
+      {slug:"mobilidade-toracica", nome:"Mobilidade Torácica (abertura de livro)", foco:"Mobilidade", series:3, reps:"10 cada lado", descanso:"—", obs:"Deitada de lado."},
+      {slug:"dead-bug-halter", nome:"Dead Bug c/ Halter Leve", foco:"Core", series:3, reps:"10 cada lado", descanso:"45 seg", load:true},
+      LISS_30
+    ]
+  },
+  "L": {
+    label: "Treino Leve",
+    sub: "Para dias de cólica · em vez de pular o treino",
+    leve: true,
+    exercicios: [
+      {slug:"respiracao-leve", nome:"Respiração Diafragmática", foco:"Relaxamento", series:3, reps:"8-10", descanso:"—", obs:"Ajuda a soltar a região do abdômen."},
+      {slug:"core-leve", nome:"Dead Bug + Glute Squeeze", foco:"Core sem carga", series:2, reps:"8-10", descanso:"—", obs:"Ritmo tranquilo."},
+      {slug:"mobilidade-toracica", nome:"Mobilidade Torácica (abertura de livro)", foco:"Mobilidade", series:2, reps:"10 cada lado", descanso:"—", obs:"Deitada de lado."},
+      {slug:"caminhada", nome:"Caminhada leve — 20 a 30 min", foco:"Cardio leve", series:1, reps:"20-30 min", descanso:"—", obs:"Esteira ou rua."}
+    ]
+  }
+};
+
+const GUIA = {
+  "mobilidade": {pos:"Em pé, espaço livre ao redor.", mec:"Círculos de quadril, rotações de tronco, círculos de ombro e balanço de pernas, 5 minutos no total.", dica:"Movimentos soltos e sem dor. Nada em 4 apoios, para poupar o pulso."},
+  "respiracao-diafragmatica": {pos:"Deitada de barriga para cima, joelhos dobrados, pés apoiados. Uma mão na barriga.", mec:"Inspire pelo nariz deixando a BARRIGA subir (não as costelas). Solte o ar devagar pela boca, levando o umbigo para dentro.", dica:"Respiração pela barriga, não pelo peito. Prepara o core profundo e protege a lombar."},
+  "dead-bug": {pos:"Deitada, lombar apoiada no chão, braços estendidos para o teto, pernas em 90° (quadril e joelhos dobrados).", mec:"Estenda um braço para trás e a perna do lado oposto para frente, soltando o ar. Volte e alterne. Lento e controlado.", dica:"A lombar NUNCA sai do chão. Se sair, diminua a amplitude da perna."},
+  "glute-squeeze": {pos:"Deitada de barriga para cima, joelhos dobrados, pés apoiados na largura do quadril.", mec:"Eleve levemente o quadril do chão e contraia o glúteo com força por 2-3 segundos. Desça devagar e repita.", dica:"É uma ativação: o quadril sobe pouco, quem trabalha é o glúteo."},
+  "elevacao-pelvica-bilateral": {pos:"Deitada, costas no chão, joelhos dobrados, pés firmes na largura do quadril. Halter apoiado sobre o quadril, seguro com as duas mãos.", mec:"Empurre o chão com os calcanhares e suba o quadril até alinhar joelhos, quadril e ombros. Segure 2-3 seg no topo e desça controlando.", dica:"No topo, queixo levemente para dentro e costelas para baixo, sem arquear a lombar."},
+  "rdl": {pos:"Em pé, pés na largura do quadril, halteres na frente das coxas, joelhos levemente dobrados e fixos.", mec:"Leve o quadril para trás deslizando os halteres rente às pernas até sentir alongar atrás da coxa. Volte empurrando o quadril para frente.", dica:"Coluna reta o tempo todo. A descida para onde a coluna começar a curvar."},
+  "afundo-reverso": {pos:"Em pé, halteres ao lado do corpo, pés na largura do quadril.", mec:"Dê um passo para trás e desça até os dois joelhos ficarem perto de 90°. Volte empurrando o pé da frente.", dica:"Comece pela perna esquerda. O peso fica na perna da frente."},
+  "elevacao-pelvica-unilateral": {pos:"Igual à elevação pélvica, com halter leve no quadril e uma perna estendida no ar (ou com leve apoio da ponta do pé).", mec:"Suba o quadril empurrando o calcanhar da perna de apoio, sem deixar o quadril girar para o lado. Desça controlando.", dica:"Comece pela esquerda. Se a lombar incomodar, volte para a versão sem peso."},
+  "flexao-joelho-caneleira": {pos:"Em pé, de frente para a máquina ou a parede, mãos apoiadas, caneleira no tornozelo.", mec:"Dobre o joelho levando o calcanhar em direção ao glúteo, sem mexer a coxa. Desça devagar.", dica:"A coxa fica parada apontando para o chão; não jogue a perna."},
+  "puxada-aberta": {pos:"Sentada na máquina, coxas presas no apoio, mãos na barra um pouco mais abertas que os ombros.", mec:"Puxe a barra até a parte de cima do peito, levando os cotovelos para baixo e para trás. Suba controlando.", dica:"Peito para cima e ombros longe das orelhas."},
+  "remada-baixa-polia": {pos:"Sentada, pés apoiados, joelhos levemente dobrados, segurando o triângulo com pegada neutra (palmas uma para a outra).", mec:"Puxe o triângulo em direção ao umbigo, levando os cotovelos para trás e juntando as escápulas. Volte esticando os braços sem curvar as costas.", dica:"Pulso reto o tempo todo; o movimento sai das costas, não dos braços."},
+  "face-pull": {pos:"Em pé, de frente para a polia na altura do rosto, segurando a corda com as duas mãos.", mec:"Puxe a corda em direção ao rosto, abrindo os cotovelos para os lados e para trás. Volte devagar.", dica:"No final, aperte as escápulas por 1 seg."},
+  "remada-serrote": {pos:"Um joelho e uma mão apoiados no banco, a outra perna no chão, halter na mão livre.", mec:"Puxe o halter em direção ao quadril, cotovelo rente ao corpo. Desça controlando.", dica:"Comece pela esquerda. Costas retas, sem girar o tronco."},
+  "dead-bug-halter": {pos:"Deitada, lombar no chão, pernas elevadas com joelhos dobrados, halter leve seguro com as duas mãos acima do peito.", mec:"Estenda as pernas alternadamente, mantendo o halter parado e a lombar no chão.", dica:"Se a lombar descolar, diminua a amplitude."},
+  "agachamento-taca": {pos:"Em pé, pés um pouco mais abertos que o quadril, halter na frente do peito.", mec:"Desça sentando entre as pernas, joelhos acompanhando a ponta dos pés. Suba empurrando o chão.", dica:"Se o pulso incomodar, segure o halter pela cabeça com os pulsos retos."},
+  "bulgaro": {pos:"De costas para o banco, peito do pé de trás apoiado nele, halter em uma mão e a outra em um apoio.", mec:"Desça o joelho de trás em direção ao chão, com o peso na perna da frente. Suba empurrando o pé da frente.", dica:"Comece pela esquerda; a carga desse lado pode ser menor."},
+  "afundo": {pos:"Em pé, halteres ao lado do corpo.", mec:"Dê um passo à frente e desça até os dois joelhos ficarem perto de 90°. Volte à posição inicial.", dica:"Comece pela esquerda. Tronco reto."},
+  "agachamento-sumo": {pos:"Pés bem afastados, pontas um pouco para fora, halter seguro entre as pernas.", mec:"Desça mantendo o tronco reto e os joelhos abertos na direção dos pés. Suba apertando o glúteo.", dica:"Joelhos sempre para fora, nunca para dentro."},
+  "panturrilha": {pos:"Ponta dos pés no degrau, calcanhar para fora, halter em uma mão e a outra no apoio.", mec:"Suba na ponta dos pés o máximo possível, segure 1 seg e desça o calcanhar abaixo do degrau.", dica:"Movimento lento, sem quicar."},
+  "desenvolvimento": {pos:"Sentada, costas apoiadas, halteres na altura dos ombros.", mec:"Empurre os halteres para cima até quase esticar os braços. Desça até a altura das orelhas.", dica:"Pegada pronada com leve rotação; se o cisto incomodar, use pegada neutra."},
+  "rosca-martelo": {pos:"Em pé, halteres ao lado do corpo, palmas viradas para o corpo.", mec:"Dobre os cotovelos levando os halteres até os ombros, sem balançar o corpo. Desça devagar.", dica:"Cotovelos colados ao corpo."},
+  "elevacao-lateral": {pos:"Em pé, halteres ao lado do corpo, cotovelos levemente dobrados.", mec:"Eleve os braços para os lados até a altura dos ombros. Desça devagar.", dica:"Pense em levar os halteres para longe, não para cima."},
+  "triceps-corda": {pos:"Em pé, de frente para a polia alta, segurando a corda, cotovelos colados ao corpo.", mec:"Estique os cotovelos levando a corda para baixo e abrindo as pontas no final. Volte devagar.", dica:"Pulso neutro; só o antebraço se mexe."},
+  "manguito-rotador": {pos:"Em pé ou sentada, braço na altura do ombro, cotovelo dobrado a 90°, antebraço apontando para frente.", mec:"Gire o braço levando o halter para cima, até o antebraço apontar para o teto. Volte devagar.", dica:"Carga leve e movimento lento; pare se sentir qualquer incômodo no ombro."},
+  "rdl-remada-curvada": {pos:"Em pé, halteres na frente das coxas, joelhos levemente dobrados.", mec:"Faça o RDL até a inclinação do tronco, puxe os halteres até as costelas (remada) e volte em pé.", dica:"Coluna reta; mesmos cuidados de lombar do RDL."},
+  "farmer-walk": {pos:"Em pé, halter em uma mão ao lado do corpo, como uma mala.", mec:"Caminhe (ou fique parada) mantendo o tronco reto pelo tempo indicado. Troque de lado.", dica:"Não incline para o lado do peso."},
+  "mobilidade-toracica": {pos:"Deitada de lado, joelhos dobrados à frente, braços esticados um sobre o outro.", mec:"Abra o braço de cima girando o tronco até as costas encostarem no chão, acompanhando com o olhar. Volte.", dica:"Os joelhos ficam juntos no chão; o giro é do meio das costas."},
+  "cardio": {pos:"Bike ou esteira (no intervalado, esteira com inclinação).", mec:"Leve: ritmo constante em que dá para conversar. Intervalado: 1 min forte (difícil de conversar) e 1 min leve, 7 vezes.", dica:"Sem corrida e sem salto, por causa da lombar e do ciático."},
+  "caminhada": {pos:"Esteira ou rua.", mec:"20 a 30 minutos em ritmo leve.", dica:"No dia de cólica, o objetivo é se mexer, não cansar."}
+};
+
+/* Mesmas categorias do Ciclo 1 (frequência com acento, como o dashboard reconhece) */
+const EVAL_CATS = [
+  {key:"frequência", label:"Frequência", hint:"Quantos treinos fez na semana (1 a 5)"},
+  {key:"dor", label:"Dor", hint:"1 = nenhuma dor · 5 = muita dor"},
+  {key:"sono", label:"Sono", hint:"1 = muito ruim · 5 = muito bom"},
+  {key:"stress", label:"Estresse", hint:"1 = tranquila · 5 = muito estressada"}
+];
+
+const TOTAL_SEMANAS = 13;
+
+let state = {
+  peso: 66,
+  _currentTreino: "A",
+  _currentWeek: 1,
+  _evalWeek: 1,
+  evalNotas: {},
+  evalObs: {}
+};
+
+function keyFor(week, treino, slug){ return `w${week}-t${treino}-${slug}`; }
+
+function getLastLoad(treino, slug, week){
+  for (let w = week - 1; w >= 1; w--){
+    const k = keyFor(w, treino, slug);
+    if (state[k] && state[k].load) return state[k].load;
+  }
+  return '';
+}
+
+const LS_KEY = 'nathalie_c2_state';
+function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function loadLocal(){
+  try{ const raw = localStorage.getItem(LS_KEY); if (raw) Object.assign(state, JSON.parse(raw)); }catch(e){}
+}
+
+/* Firebase via REST (sem biblioteca externa) */
+const DB_URL = "https://helloradana-consultoria-default-rtdb.firebaseio.com";
+const ALUNO_ID = "nathalie-cruz-c2"; /* Ciclo 2 — o histórico do Ciclo 1 continua no ID "nathalie-cruz" */
+const STATE_URL = `${DB_URL}/alunos/${ALUNO_ID}/state.json`;
+
+let saveTimer = null, saveInFlight = false, savePendingAfterFlight = false;
+
+function persist(){
+  saveLocal();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSaveToFirebase, 350);
+}
+
+function flushSaveToFirebase(){
+  if (saveInFlight){ savePendingAfterFlight = true; return; }
+  saveInFlight = true;
+  fetch(STATE_URL, {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(state)})
+    .catch(()=>{ console.warn('Firebase offline — dados guardados no aparelho'); })
+    .finally(()=>{
+      saveInFlight = false;
+      if (savePendingAfterFlight){ savePendingAfterFlight = false; flushSaveToFirebase(); }
+    });
+}
+
+function loadFromFirebase(cb){
+  fetch(STATE_URL).then(r=>r.json()).then(val=>{
+    if (val) Object.assign(state, val);
+    cb && cb();
+  }).catch(()=>{ cb && cb(); });
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+  });
+});
+
+/* ── Fase da semana (RPE + dupla progressão) ── */
+function faseSemana(w){
+  if (w === 1) return {titulo:"Retomada", tag:"RPE 6-7", texto:"Primeira semana do ciclo: use a última carga do Ciclo 1 e conheça os exercícios novos com calma."};
+  if (w === 6) return {titulo:"Semana mais leve", tag:"RPE 6", texto:"Use cerca de 30% menos carga, com as mesmas séries. É a semana de o corpo recuperar."};
+  if (w === 12) return {titulo:"Semana mais forte do ciclo", tag:"RPE 8", texto:"Use a dupla progressão normalmente, buscando um esforço alto e com a técnica perfeita."};
+  if (w === 13) return {titulo:"Semana leve + fotos", tag:"RPE 6", texto:"Use cerca de 20% menos carga. É a semana de tirar fotos e medidas para a próxima análise."};
+  const rpe = w <= 5 ? "RPE 7" : "RPE 7-8";
+  return {titulo:"Dupla progressão", tag:rpe, texto:"Fechou todas as séries no topo da faixa de repetições, com o esforço pedido? Suba a menor carga possível e volte para o início da faixa. Exercícios de lombar: no máximo 1-2 kg por vez."};
+}
+
+function renderAvisoProgressao(){
+  const f = faseSemana(state._currentWeek);
+  document.getElementById('avisoProgressao').innerHTML = `
+    <div class="aviso-topo">
+      <div class="aviso-titulo">${f.titulo}</div>
+      <div class="aviso-tag">Sem ${state._currentWeek} · ${f.tag}</div>
+    </div>
+    <div class="aviso-texto">${f.texto}</div>`;
+}
+
+function renderWeekSwitchTreino(){
+  const el = document.getElementById('weekSwitchTreino');
+  el.innerHTML = '';
+  for (let w=1; w<=TOTAL_SEMANAS; w++){
+    const chip = document.createElement('div');
+    chip.className = 'week-chip' + (state._currentWeek === w ? ' active' : '');
+    chip.textContent = 'Sem ' + w;
+    chip.addEventListener('click', ()=>{
+      state._currentWeek = w;
+      persist();
+      renderWeekSwitchTreino();
+      renderAvisoProgressao();
+      renderExercicios();
+      updateSemanaPill();
+    });
+    el.appendChild(chip);
+  }
+}
+
+function renderTreinoSwitch(){
+  const el = document.getElementById('treinoSwitch');
+  el.innerHTML = '';
+  Object.keys(TREINOS).forEach(key=>{
+    const chip = document.createElement('div');
+    chip.className = 'treino-chip' + (state._currentTreino === key ? ' active' : '');
+    chip.textContent = TREINOS[key].label;
+    chip.addEventListener('click', ()=>{
+      state._currentTreino = key;
+      persist();
+      renderTreinoSwitch();
+      renderExercicios();
+    });
+    el.appendChild(chip);
+  });
+  document.getElementById('treinoSub').textContent = TREINOS[state._currentTreino].sub;
+  const av = document.getElementById('avisoTreino');
+  av.innerHTML = TREINOS[state._currentTreino].leve ? `
+    <div class="aviso leve">
+      <div class="aviso-topo"><div class="aviso-titulo">Dia de cólica</div><div class="aviso-tag">Leve</div></div>
+      <div class="aviso-texto">Treinar leve é melhor que faltar. Faça no seu ritmo e conte na avaliação da semana.</div>
+    </div>` : '';
+}
+
+function subListHtml(ex){
+  return ex.subItems.map(sub=>`<div style="font-size:12.5px; color:var(--tinta-suave); margin: 6px 0; padding: 6px 0; border-bottom: 1px solid var(--linha);">
+      <span style="font-weight:500;">${sub.nome}</span> — ${sub.series}x${sub.reps}
+    </div>`).join('');
+}
+
+function renderExercicios(){
+  const treino = TREINOS[state._currentTreino];
+  const list = document.getElementById('exList');
+  list.innerHTML = '';
+  const week = state._currentWeek;
+  const treinoKey = state._currentTreino;
+
+  treino.exercicios.forEach(ex=>{
+    const k = keyFor(week, treinoKey, ex.slug);
+    const saved = state[k] || {done:false, load:""};
+    const loadValue = saved.load || getLastLoad(treinoKey, ex.slug, week);
+    if (!saved.load && loadValue){ state[k] = {done: saved.done, load: loadValue}; }
+
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    if (ex.isCore){
+      card.innerHTML = `
+        <div class="card-head">
+          <div>
+            <div class="ex-nome">${ex.nome}</div>
+            <div class="ex-foco">Ativação · RPE 5-6</div>
+          </div>
+          <div class="check ${saved.done ? 'done' : ''}" data-key="${k}"></div>
+        </div>
+        <div style="margin-top:8px;">${subListHtml(ex)}</div>`;
+    } else {
+      card.innerHTML = `
+        <div class="card-head">
+          <div>
+            <div class="ex-nome">${ex.nome}</div>
+            <div class="ex-foco">${ex.foco}</div>${ex.tag ? `<div class="ex-tag">${ex.tag}</div>` : ''}
+          </div>
+          <div class="check ${saved.done ? 'done' : ''}" data-key="${k}"></div>
+        </div>
+        <div class="badges">
+          <div class="badge">${ex.series} ${ex.series === 1 ? 'série' : 'séries'}</div>
+          <div class="badge">${ex.reps}${/^[0-9]/.test(ex.reps) && !/(min|seg)/.test(ex.reps) ? ' reps' : ''}</div>
+          ${ex.descanso !== '—' ? `<div class="badge">${ex.descanso}</div>` : ''}
+        </div>
+        ${ex.obs ? `<div class="ex-obs">${ex.obs}</div>` : ''}
+        ${ex.load ? `<div class="load-row">
+          <label>Carga:</label>
+          <input type="text" inputmode="decimal" placeholder="kg" data-load="${k}" value="${loadValue}">
+        </div>` : ''}
+        ${ex.ref && week === 1 && !loadValue ? `<div class="ex-ref">Última carga do Ciclo 1: ${ex.ref.replace('.', ',')} kg</div>` : ''}`;
+    }
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll('.check').forEach(chk=>{
+    chk.addEventListener('click', ()=>{
+      const k = chk.dataset.key;
+      const current = state[k] || {done:false, load:""};
+      current.done = !current.done;
+      state[k] = current;
+      chk.classList.toggle('done');
+      persist();
+    });
+  });
+
+  list.querySelectorAll('[data-load]').forEach(input=>{
+    input.addEventListener('input', ()=>{
+      const k = input.dataset.load;
+      const current = state[k] || {done:false, load:""};
+      current.load = input.value;
+      state[k] = current;
+      persist();
+    });
+  });
+}
+
+document.getElementById('btnSalvarTreino').addEventListener('click', ()=>{
+  persist();
+  showToast('Treino salvo!');
+});
+
+function renderGuia(){
+  const el = document.getElementById('guiaList');
+  el.innerHTML = '';
+  const vistos = {};
+  function addItem(slug, nome, foco){
+    if (vistos[slug] || !GUIA[slug]) return;
+    vistos[slug] = true;
+    const g = GUIA[slug];
+    const div = document.createElement('div');
+    div.className = 'guia-item';
+    div.innerHTML = `
+      <div class="ex-nome" style="font-size:14px;">${nome}</div>
+      ${foco ? `<div class="ex-foco">${foco}</div>` : ''}
+      <div class="guia-parte">📍 Posicionamento</div>
+      <div class="guia-desc">${g.pos}</div>
+      <div class="guia-parte">⚙️ Mecânica do Movimento</div>
+      <div class="guia-desc">${g.mec}</div>
+      <div class="guia-parte">💡 Dica</div>
+      <div class="guia-desc">${g.dica}</div>`;
+    el.appendChild(div);
+  }
+  Object.values(TREINOS).forEach(treino=>{
+    treino.exercicios.forEach(ex=>{
+      if (ex.isCore) ex.subItems.forEach(sub=> addItem(sub.slug, sub.nome, 'Fortalecimento de Core'));
+      else addItem(ex.slug, ex.slug === 'cardio' ? 'Cardio (leve e intervalado)' : ex.nome, ex.foco);
+    });
+  });
+}
+
+function renderWeekSwitch(){
+  const el = document.getElementById('weekSwitch');
+  el.innerHTML = '';
+  for (let w=1; w<=TOTAL_SEMANAS; w++){
+    const chip = document.createElement('div');
+    chip.className = 'week-chip' + (state._evalWeek === w ? ' active' : '');
+    chip.textContent = 'Sem ' + w;
+    chip.addEventListener('click', ()=>{
+      state._evalWeek = w;
+      persist();
+      renderWeekSwitch();
+      renderEvalCats();
+    });
+    el.appendChild(chip);
+  }
+}
+
+function renderEvalCats(){
+  const el = document.getElementById('evalCats');
+  el.innerHTML = '';
+  const weekKey = state._evalWeek;
+  const notas = (state.evalNotas && state.evalNotas[weekKey]) || {};
+
+  EVAL_CATS.forEach(cat=>{
+    const div = document.createElement('div');
+    div.className = 'eval-cat';
+    let scaleHtml = '';
+    for (let n=1; n<=5; n++){
+      const active = notas[cat.key] === n ? ' active' : '';
+      scaleHtml += `<div class="eval-dot${active}" data-cat="${cat.key}" data-val="${n}">${n}</div>`;
+    }
+    div.innerHTML = `<div class="eval-cat-name">${cat.label}</div><div class="eval-cat-hint">${cat.hint}</div><div class="eval-scale">${scaleHtml}</div>`;
+    el.appendChild(div);
+  });
+
+  el.querySelectorAll('.eval-dot').forEach(dot=>{
+    dot.addEventListener('click', ()=>{
+      const cat = dot.dataset.cat;
+      const val = parseInt(dot.dataset.val);
+      if (!state.evalNotas) state.evalNotas = {};
+      if (!state.evalNotas[weekKey]) state.evalNotas[weekKey] = {};
+      state.evalNotas[weekKey][cat] = val;
+      persist();
+      renderEvalCats();
+    });
+  });
+
+  document.getElementById('evalObs').value = (state.evalObs && state.evalObs[weekKey]) || '';
+}
+
+document.getElementById('evalObs').addEventListener('input', (e)=>{
+  const weekKey = state._evalWeek;
+  if (!state.evalObs) state.evalObs = {};
+  state.evalObs[weekKey] = e.target.value;
+  persist();
+});
+
+document.getElementById('btnSalvarAvaliacao').addEventListener('click', ()=>{
+  persist();
+  showToast('Avaliação salva!');
+});
+
+function renderPerfil(){
+  document.getElementById('pesoInput').value = state.peso != null ? state.peso : 66;
+}
+
+document.getElementById('pesoInput').addEventListener('input', (e)=>{
+  const val = parseFloat(e.target.value);
+  if (!isNaN(val)){ state.peso = val; persist(); }
+});
+
+document.getElementById('btnSalvarPerfil').addEventListener('click', ()=>{
+  const val = parseFloat(document.getElementById('pesoInput').value);
+  if (!isNaN(val)) state.peso = val;
+  persist();
+  showToast('Peso atualizado!');
+});
+
+function updateSemanaPill(){
+  document.getElementById('semanaPill').textContent = 'Semana ' + state._currentWeek;
+}
+
+function renderAll(){
+  if (!TREINOS[state._currentTreino]) state._currentTreino = "A";
+  renderCicloAviso();
+  renderWeekSwitchTreino();
+  renderAvisoProgressao();
+  renderTreinoSwitch();
+  renderExercicios();
+  renderGuia();
+  renderWeekSwitch();
+  renderEvalCats();
+  renderPerfil();
+  updateSemanaPill();
+}
+
+/* Mostra o site mesmo se o Firebase demorar a responder (internet ruim) */
+let jaRenderizou = false;
+loadLocal();
+loadFromFirebase(()=>{ jaRenderizou = true; renderAll(); });
+setTimeout(()=>{ if (!jaRenderizou){ jaRenderizou = true; renderAll(); } }, 2500);
+</script>
+</body>
+</html>
